@@ -17,6 +17,11 @@ FLOOR = 40.0              # dB below global max -> silence
 LEVELS = 15               # 4-bit level, 0 = off, 1..15 = -40..0 dB
 
 
+def tts_say(text: str) -> Path:
+    from fm1.speak import tts
+    return tts(text, "Alva")
+
+
 def tts_espeak(text: str, voice="sv", speed=150) -> Path:
     raw = Path(tempfile.mktemp(suffix=".wav")); out = Path(tempfile.mktemp(suffix=".wav"))
     subprocess.run(["espeak-ng", "-v", voice, "-s", str(speed), "-w", str(raw), text], check=True)
@@ -120,15 +125,24 @@ def to_midi(M, hop_ms=30, path="out.mid", lo=LO):
 
 
 if __name__ == "__main__":
-    src, outdir = Path(sys.argv[1]), Path(sys.argv[2]); outdir.mkdir(parents=True, exist_ok=True)
-    hop_ms = int(sys.argv[3]) if len(sys.argv) > 3 else 30
-    maxn = int(sys.argv[4]) if len(sys.argv) > 4 else 8
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("text"); ap.add_argument("outdir")
+    ap.add_argument("hop_ms", nargs="?", type=int, default=30)
+    ap.add_argument("notes", nargs="?", type=int, default=8)
+    ap.add_argument("--levels", type=int, default=15, help="amplitude steps (15 = 4 bit, 127 = 7 bit)")
+    ap.add_argument("--source", choices=["espeak", "say"], default="espeak")
+    a = ap.parse_args()
+    LEVELS = a.levels
+    src, outdir, hop_ms, maxn = Path(a.text), Path(a.outdir), a.hop_ms, a.notes
+    outdir.mkdir(parents=True, exist_ok=True)
+    synth_fn = tts_say if a.source == "say" else tts_espeak
     sents = [s.strip() for s in src.read_text().replace("\n", " ").split(". ") if s.strip()]
     sents = [s if s.endswith((".", "!", "?")) else s + "." for s in sents]
     segs, allM = [], []
     pos = 0
     for s in sents:
-        wav = tts_espeak(s); x, sr = read_wav(wav); wav.unlink()
+        wav = synth_fn(s); x, sr = read_wav(wav); wav.unlink()
         fr = analyse(x, sr, hop=hop_ms / 1000, notes=maxn)
         M = quantise(fr)
         segs.append({"start": pos, "n": len(M), "text": s}); pos += len(M); allM.append(M)
@@ -140,14 +154,14 @@ if __name__ == "__main__":
     # alternative layout for size study: dense 4-bit matrix, transposed (bin-major) -> xz likes long runs
     dense_T = M.T.copy().tobytes()
     r = {
-        "hop_ms": hop_ms, "max_notes": maxn, "seconds": round(secs, 2), "frames": len(M),
+        "source": a.source, "levels": LEVELS, "hop_ms": hop_ms, "max_notes": maxn, "seconds": round(secs, 2), "frames": len(M),
         "text_chars": len(" ".join(sents)), "text_xz_B": text_xz,
         "tpf1_raw_B": len(blob), "tpf1_xz_B": len(xz(blob)),
         "frames_sparse_xz_B": len(xz(frames_only)), "frames_dense_binmajor_xz_B": len(xz(dense_T)),
     }
     r["KB_per_min_tpf1_xz"] = round(r["tpf1_xz_B"] / secs * 60 / 1024, 1)
     r["KB_per_min_best_frames_xz"] = round(min(r["frames_sparse_xz_B"], r["frames_dense_binmajor_xz_B"]) / secs * 60 / 1024, 1)
-    tag = f"h{hop_ms}_n{maxn}"
+    tag = f"{a.source}_h{hop_ms}_n{maxn}_l{LEVELS}"
     (outdir / f"tal_{tag}.tpf1").write_bytes(blob)
     (outdir / f"tal_{tag}.tpf1.xz").write_bytes(xz(blob))
     # roundtrip check
