@@ -9,8 +9,10 @@ over Web MIDI. Nothing is pre-rendered.
 TEXT=book.txt OUT=book.html ./build.sh      # -> one self-contained HTML (no network), ~312 KB xz + text
 ```
 
-Needs git, cmake, a C compiler, emsdk (`emcc` on PATH), node and python3. Output is reproducible:
-a clean build gives a file byte-identical to the committed `talande_kassett_live.html`.
+Needs git, cmake, a C compiler, emsdk **7.0.1** (`emcc` on PATH), node, and a python3 with `lzma`.
+Output is reproducible: a clean build with emcc 7.0.1 gives a file byte-identical to the committed
+`talande_kassett_live.html`. Other emcc versions produce a working file whose JS glue differs, and the
+script warns about this.
 
 ## What's inside
 

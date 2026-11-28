@@ -7,6 +7,13 @@ HERE=$(cd "$(dirname "$0")" && pwd); W=${WORK:-$HERE/_work}; mkdir -p "$W"
 ESPEAK_REV=${ESPEAK_REV:-ee9fa7cc4704d683020526f47a9655f14c8d5f4c}   # pinned; output verified against this
 BUDGET_XZ=${BUDGET_XZ:-330000}                                          # bytes, engine + player (text excluded)
 TEXT=$(cd "$(dirname "${TEXT:-$HERE/../text.txt}")" && pwd)/$(basename "${TEXT:-$HERE/../text.txt}")   # UTF-8 text to put on tape
+EMSDK_VERSION=${EMSDK_VERSION:-7.0.1}   # byte-identical output needs the same emcc (JS glue differs between versions)
+have=$(emcc --version | head -1 | sed -E 's/.* ([0-9]+\.[0-9]+\.[0-9]+) .*/\1/')
+if [ "$have" != "$EMSDK_VERSION" ]; then
+  echo "WARNING: emcc $have != pinned $EMSDK_VERSION -> output works but is not byte-identical to the committed file" >&2
+  echo "         (emsdk install $EMSDK_VERSION && emsdk activate $EMSDK_VERSION)" >&2
+fi
+python3 -c 'import lzma' 2>/dev/null || { echo "python3 has no lzma module (pyenv build?) - use a python3 with lzma" >&2; exit 1; }
 OUT=${OUT:-$HERE/talande_kassett_live.html}; case "$OUT" in /*) ;; *) OUT=$PWD/$OUT;; esac
 cd "$W"
 [ -d espeak-ng ] || git clone -q https://github.com/espeak-ng/espeak-ng.git
