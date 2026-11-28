@@ -22,9 +22,12 @@ def tts_say(text: str) -> Path:
     return tts(text, "Alva")
 
 
-def tts_espeak(text: str, voice="sv", speed=150) -> Path:
+ESPEAK_ARGS = ["-v", "sv", "-s", "150"]
+
+
+def tts_espeak(text: str) -> Path:
     raw = Path(tempfile.mktemp(suffix=".wav")); out = Path(tempfile.mktemp(suffix=".wav"))
-    subprocess.run(["espeak-ng", "-v", voice, "-s", str(speed), "-w", str(raw), text], check=True)
+    subprocess.run(["espeak-ng", *ESPEAK_ARGS, "-w", str(raw), text], check=True)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(raw), "-ac", "1", "-ar", "16000",
                     "-sample_fmt", "s16", str(out)], check=True)
     raw.unlink()
@@ -132,8 +135,11 @@ if __name__ == "__main__":
     ap.add_argument("notes", nargs="?", type=int, default=8)
     ap.add_argument("--levels", type=int, default=15, help="amplitude steps (15 = 4 bit, 127 = 7 bit)")
     ap.add_argument("--source", choices=["espeak", "say"], default="espeak")
+    ap.add_argument("--espeak-args", default="-v sv -s 150", help="extra espeak-ng args, e.g. '-v sv+klatt3 -s 130 -p 40'")
+    ap.add_argument("--tag", default="", help="suffix for output file names")
     a = ap.parse_args()
     LEVELS = a.levels
+    ESPEAK_ARGS = a.espeak_args.split()
     src, outdir, hop_ms, maxn = Path(a.text), Path(a.outdir), a.hop_ms, a.notes
     outdir.mkdir(parents=True, exist_ok=True)
     synth_fn = tts_say if a.source == "say" else tts_espeak
@@ -154,14 +160,14 @@ if __name__ == "__main__":
     # alternative layout for size study: dense 4-bit matrix, transposed (bin-major) -> xz likes long runs
     dense_T = M.T.copy().tobytes()
     r = {
-        "source": a.source, "levels": LEVELS, "hop_ms": hop_ms, "max_notes": maxn, "seconds": round(secs, 2), "frames": len(M),
+        "source": a.source, "espeak_args": a.espeak_args, "levels": LEVELS, "hop_ms": hop_ms, "max_notes": maxn, "seconds": round(secs, 2), "frames": len(M),
         "text_chars": len(" ".join(sents)), "text_xz_B": text_xz,
         "tpf1_raw_B": len(blob), "tpf1_xz_B": len(xz(blob)),
         "frames_sparse_xz_B": len(xz(frames_only)), "frames_dense_binmajor_xz_B": len(xz(dense_T)),
     }
     r["KB_per_min_tpf1_xz"] = round(r["tpf1_xz_B"] / secs * 60 / 1024, 1)
     r["KB_per_min_best_frames_xz"] = round(min(r["frames_sparse_xz_B"], r["frames_dense_binmajor_xz_B"]) / secs * 60 / 1024, 1)
-    tag = f"{a.source}_h{hop_ms}_n{maxn}_l{LEVELS}"
+    tag = f"{a.source}{a.tag}_h{hop_ms}_n{maxn}_l{LEVELS}"
     (outdir / f"tal_{tag}.tpf1").write_bytes(blob)
     (outdir / f"tal_{tag}.tpf1.xz").write_bytes(xz(blob))
     # roundtrip check
