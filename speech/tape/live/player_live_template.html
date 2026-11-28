@@ -41,6 +41,7 @@ canvas{width:100%;height:120px;background:var(--card);border:1px solid var(--lin
   <label>Röst <input type="text" id="voice" value="__VOICE__" size="10"></label>
   <label>Tempo <input type="number" id="rate" value="__RATE__"></label>
   <label>Tonhöjd <input type="number" id="pitch" value="__PITCH__"></label>
+  <label>Ordpaus <input type="number" id="gap" value="__GAP__"></label>
   <label>Ram ms <input type="number" id="hop" value="20"></label>
   <label>Toner <input type="number" id="notes" value="16"></label>
 </div>
@@ -70,6 +71,7 @@ function tts(text) {
   const v = cstr($("voice").value); M._espeak_set_voice(v); M._free(v);
   M._espeak_set_param(1, +$("rate").value);   // espeakRATE
   M._espeak_set_param(3, +$("pitch").value);  // espeakPITCH
+  M._espeak_set_param(7, +$("gap").value);    // espeakWORDGAP (x10 ms), same as espeak-ng -g
   const p = cstr(text); const n = M._espeak_synth_text(p); M._free(p);
   const pcm = new Int16Array(M.HEAP16.buffer, M._espeak_get_pcm_buf(), n);
   const x = new Float32Array(n); for (let i = 0; i < n; i++) x[i] = pcm[i] / 32768; return x;

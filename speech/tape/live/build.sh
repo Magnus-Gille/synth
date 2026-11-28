@@ -38,7 +38,7 @@ here=pathlib.Path(sys.argv[1]); root=here.parents[2]
 sys.path.insert(0, str(root/'src')); from fm1.loader import load_voice
 t=(here/'player_live_template.html').read_text()
 syx=base64.b64encode(bytes(load_voice(str(root/'src/fm1/voices/sine_vel.json')).to_sysex(1))).decode()
-for k,v in {'__VOICE__':'sv','__RATE__':'150','__PITCH__':'50','__TEXT__':(here.parent/'text.txt').read_text(),'__SYX_B64__':syx}.items(): t=t.replace(k,v)
+for k,v in {'__VOICE__':'sv+m1','__RATE__':'120','__PITCH__':'35','__GAP__':'3','__TEXT__':(here.parent/'text.txt').read_text(),'__SYX_B64__':syx}.items(): t=t.replace(k,v)
 t=t.replace('__ESPEAK_JS__', pathlib.Path('espeak_sv.js').read_text())
 (here/'talande_kassett_live.html').write_text(t)
 print('talande_kassett_live.html', len(t.encode()), 'B raw,', len(lzma.compress(t.encode(), preset=9|lzma.PRESET_EXTREME)), 'B xz')
