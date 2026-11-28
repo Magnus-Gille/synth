@@ -45,6 +45,7 @@ fm1 send patch.json|.syx|N        send a patch or factory voice
 fm1 mutate patch.json [-a 0.3]    variation (modulators mostly; carrier levels kept)
 fm1 bank out.syx p1.json p2.json  bundle ≤32 patches into a DX7 bank
 fm1 play song.json [--loop N] [-n] play a multi-track song (see Songs)
+fm1 speak "text" [--notes 8] [-n]  make the synth speak (see Speech)
 ```
 
 Use `-n/--dry-run` anywhere to build without sending.
@@ -68,6 +69,17 @@ Notes are `[step, pitch, length_in_steps, (velocity)]`; pitch is a MIDI number, 
 (C4 = 60, `#`/`b`, C-1 = 0) or a list for a chord. `voice` is a factory number/name or a
 .json/.syx path relative to the song file. Length is rounded up to a whole bar unless
 `length_steps` is given. See `songs/`.
+
+## Speech
+
+`fm1 speak "Jag tror att jag använder synten på fel sätt"` makes the FM-1 talk with the
+"speaking piano" method (Peter Ablinger): the text is rendered by macOS `say` (voice Alva),
+and every 30 ms the 8 strongest semitone bins of the spectrum are played as notes of a
+pure-sine voice on one polyphonic track, with amplitude carried by note velocity.
+Text needs macOS `say`; elsewhere use `--wav FILE`. Needs numpy: `uv sync --extra speech`
+(or `pip install 'fm1[speech]'`). Options: `--wav`, `--tts-voice`, `--rate`, `--notes`, `--hop`,
+`--threshold`, `-c/--channel`, `--port`, `--no-voice`, `--save-wav`, `-n/--dry-run`.
+Details and findings: [speech/README.md](speech/README.md).
 
 ## JSON patch format
 
