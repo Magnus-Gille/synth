@@ -1,0 +1,5 @@
+Äntligen stod prästen i predikstolen. Församlingens huvuden lyfte sig.
+Det här är en kassett som kan tala. På bandet ligger både texten och ett mönster av toner.
+Mönstret spelas upp på en synt, eller i en webbläsare, och då hörs rösten igen.
+Varje bild är trettio millisekunder lång och innehåller åtta toner.
+Om du hör vad jag säger, så fungerar det. Om inte, så får vi försöka igen.
