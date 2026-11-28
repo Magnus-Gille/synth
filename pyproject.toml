@@ -1,0 +1,24 @@
+[project]
+name = "fm1"
+version = "0.1.0"
+description = "Describe a sound, get a DX7 patch on the M-VAVE FM-1"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-only" }
+dependencies = ["mido>=1.3", "python-rtmidi>=1.5"]
+
+[project.scripts]
+fm1 = "fm1.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fm1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+patches/*
+!patches/.gitkeep
+vendor/
+firmware/out/

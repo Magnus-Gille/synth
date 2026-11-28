@@ -1,0 +1,222 @@
+{
+  "name": "SINE",
+  "algorithm": 32,
+  "feedback": 0,
+  "osc_key_sync": true,
+  "transpose": 0,
+  "pitch_eg": {
+    "rates": [
+      99,
+      99,
+      99,
+      99
+    ],
+    "levels": [
+      50,
+      50,
+      50,
+      50
+    ]
+  },
+  "lfo": {
+    "wave": "sine",
+    "speed": 20,
+    "delay": 0,
+    "pmd": 0,
+    "amd": 0,
+    "sync": false,
+    "pms": 1
+  },
+  "operators": [
+    {
+      "level": 99,
+      "coarse": 1,
+      "fine": 0,
+      "detune": 7,
+      "mode": "ratio",
+      "eg": {
+        "rates": [
+          99,
+          99,
+          99,
+          99
+        ],
+        "levels": [
+          99,
+          99,
+          99,
+          0
+        ]
+      },
+      "velocity": 0,
+      "rate_scaling": 0,
+      "ams": 0,
+      "scaling": {
+        "break_point": 39,
+        "left_depth": 0,
+        "right_depth": 0,
+        "left_curve": "+lin",
+        "right_curve": "-lin"
+      }
+    },
+    {
+      "level": 0,
+      "coarse": 2,
+      "fine": 0,
+      "detune": 7,
+      "mode": "ratio",
+      "eg": {
+        "rates": [
+          99,
+          99,
+          99,
+          75
+        ],
+        "levels": [
+          99,
+          99,
+          99,
+          0
+        ]
+      },
+      "velocity": 0,
+      "rate_scaling": 0,
+      "ams": 0,
+      "scaling": {
+        "break_point": 39,
+        "left_depth": 0,
+        "right_depth": 0,
+        "left_curve": "+lin",
+        "right_curve": "-lin"
+      }
+    },
+    {
+      "level": 0,
+      "coarse": 1,
+      "fine": 0,
+      "detune": 7,
+      "mode": "ratio",
+      "eg": {
+        "rates": [
+          99,
+          99,
+          99,
+          75
+        ],
+        "levels": [
+          99,
+          99,
+          99,
+          0
+        ]
+      },
+      "velocity": 0,
+      "rate_scaling": 0,
+      "ams": 0,
+      "scaling": {
+        "break_point": 39,
+        "left_depth": 0,
+        "right_depth": 0,
+        "left_curve": "+lin",
+        "right_curve": "-lin"
+      }
+    },
+    {
+      "level": 0,
+      "coarse": 1,
+      "fine": 0,
+      "detune": 7,
+      "mode": "ratio",
+      "eg": {
+        "rates": [
+          99,
+          99,
+          99,
+          75
+        ],
+        "levels": [
+          99,
+          99,
+          99,
+          0
+        ]
+      },
+      "velocity": 0,
+      "rate_scaling": 0,
+      "ams": 0,
+      "scaling": {
+        "break_point": 39,
+        "left_depth": 0,
+        "right_depth": 0,
+        "left_curve": "+lin",
+        "right_curve": "-lin"
+      }
+    },
+    {
+      "level": 0,
+      "coarse": 1,
+      "fine": 0,
+      "detune": 7,
+      "mode": "ratio",
+      "eg": {
+        "rates": [
+          99,
+          99,
+          99,
+          75
+        ],
+        "levels": [
+          99,
+          99,
+          99,
+          0
+        ]
+      },
+      "velocity": 0,
+      "rate_scaling": 0,
+      "ams": 0,
+      "scaling": {
+        "break_point": 39,
+        "left_depth": 0,
+        "right_depth": 0,
+        "left_curve": "+lin",
+        "right_curve": "-lin"
+      }
+    },
+    {
+      "level": 0,
+      "coarse": 1,
+      "fine": 0,
+      "detune": 7,
+      "mode": "ratio",
+      "eg": {
+        "rates": [
+          99,
+          99,
+          99,
+          75
+        ],
+        "levels": [
+          99,
+          99,
+          99,
+          0
+        ]
+      },
+      "velocity": 0,
+      "rate_scaling": 0,
+      "ams": 0,
+      "scaling": {
+        "break_point": 39,
+        "left_depth": 0,
+        "right_depth": 0,
+        "left_curve": "+lin",
+        "right_curve": "-lin"
+      }
+    }
+  ],
+  "_meta": {
+    "description": "kall, glasig pad med l\u00e5ngsam attack och ett svagt skimmer i toppen",
+    "model": "env/default"
+  }
+}

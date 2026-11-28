@@ -1,0 +1,9 @@
+src/fm1/data/factory_v15.vmem is the M-VAVE FM-1 original V15 factory DX7 bank,
+extracted from m-vave/fm1_open (app/fm_factory.inc), Apache-2.0 per its
+THIRD_PARTY.md. VMEM SHA-256:
+ecad0b8620f9d784d46c8da1e3c5de02c40214649ed8dec218026431046aad25
+
+The algorithm carrier/feedback tables are derived from fm1_open
+web/synth/dx7core.c. The VMEM<->VCED conversion is a re-implementation of
+groove_fm_unpack/groove_fm_pack (fm1_open, GPL-3.0 with linking exception);
+tests/test_firmware_parity.py compiles the original only at test time.
