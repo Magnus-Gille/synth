@@ -1,0 +1,18 @@
+{
+ "fm1_bend_diag.m4a": {
+  "wer": 100.0,
+  "hyp": "Musik"
+ },
+ "fm1_harm8.m4a": {
+  "wer": 27.9,
+  "hyp": "Äntligen stod prästen i predikstolen. Församlingens huvuden brydde sig. Det här är den kasset som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på en synt eller i den väl läsande och då försvälls den igen. \"Om du hör vad jag säger så fungerar det.\" \"Om inte så får vi försöka igen.\""
+ },
+ "fm1_piano16x2.m4a": {
+  "wer": 52.9,
+  "hyp": "Äntligen solkvällen i tredje solen. Försändningens huvudmeny för färg. Finns här en kasse som kan tala. På handen ligger tornetexen och den följs av tonen. Fönstret spelas upp på en tyngd eller i den, men det används och då hörs rösten igen. Om du hör vad jag säger, så sjung min andning. Om inte, så får vi försöka igen."
+ },
+ "fm1_piano8.m4a": {
+  "wer": 36.8,
+  "hyp": "Äntligen stod nästan i ledningsstolen. Församlingens huvuden inför sig. Mitt kärl är en kasset som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på ett synt ställe i den väl läsande och går först lösen igen. Om du hör vad jag säger så fungerar det. Om inte så får vi försöka igen."
+ }
+}

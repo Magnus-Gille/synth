@@ -1,0 +1,90 @@
+{
+ "fm1sim_harm16.m4a": {
+  "wer": 105.9,
+  "hyp": "Det är skönt att få delta i kommunikationen. Du som redan strömmat över det gröna trädet. Det är skönt att få se, som förstås, gröna, och få se, som redan skönt att få se, som redan möts av uppehållet. Möts med flera saker och ett slut, eller i ett väder som är, och på höstlösa tider. Och det är många som ställer upp på tåget. Och det är ungdomströjor, småfattigt alltid. Och det är små, små, vitlösa trådjer."
+ },
+ "fm1sim_harm16_fw16v.m4a": {
+  "wer": 20.6,
+  "hyp": "Äntligen stod prästen i predikstolen. Församlingens huvuden lyfte sig. Det här är en kassett som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på en synt eller i en vänlösande och då försnöses den igen. Om du hör vad jag säger, så fungerar det. Om inte, så får vi försöka igen."
+ },
+ "fm1sim_harm8.m4a": {
+  "wer": 19.1,
+  "hyp": "Äntligen stod prästen i predikstolen. Församlingens huvuden lyser sig. Det här är den kasset som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på en synt eller i en bönläsare och går först lösen igen. Varje bild är 30 millisektioner. Tiden är lång och timmen håller åtta toner. Om du hör vad jag säger så fungerar det. Om inte så får vi försöka igen."
+ },
+ "fm1sim_harm8_h15.m4a": {
+  "wer": 19.1,
+  "hyp": "Äntligen stod läsaren i revisornen. Församlingens huvuden brusade sig. Mitt kärl är den kasset som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på en synt eller i en läsare och då hörs läsaren igen. Varje bild är 30 millisektioner. Den är lång och innehåller åtta toner. Om du hör vad jag säger så fungerar det. Om inte så får vi försöka igen."
+ },
+ "fm1sim_harm8_leg6.m4a": {
+  "wer": 29.4,
+  "hyp": "Äntligen stod pressen i redigstolen. Församlingens huvuden lyser sig. Det här är den kasset som kan tala. Och bandet ligger bakom texten och ett mönster av tonen. Mönstret spelas upp på en synt eller i en väglösare och går först lösen igen. Tiden går och timmen håller åtta toner. Om du hör vad jag säger, så fungerar det. Om inte, så får vi försöka igen."
+ },
+ "fm1sim_harmx2.m4a": {
+  "wer": 42.6,
+  "hyp": "Äntligen togs texten i predikstolen. Församlingens huvuden lyste där. Det här är den plats som kan tala. På vagnen ligger både texten och ett mönster av tonen. Mönstret delas upp på en synt eller i en beläsande och då först möts den igen. Om du tömt vad jag säger, två punkter, om inte, två får ni försöka igen."
+ },
+ "fm1sim_harmx2_leg6.m4a": {
+  "wer": 32.4,
+  "hyp": "Äntligen stod texten i tredje diktatorn. Församlingens huvuden lyser färg. Det här är den taffel som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på en synt eller i en vävnad och på höstmöten igen. Tiden är lång och innehåller åtta toner. Om du tör vad jag säger, två punkter av vinst. Om inte, två får vi försöka igen."
+ },
+ "fm1sim_harmx4.m4a": {
+  "wer": 54.4,
+  "hyp": "Äntligen tog festen i fred. Församlingens huvuden lyste sen. Det är det enda som kan tas. På bandet ligger både festen och dess mönster av torn. Mönstret delas upp på en synd eller i en vända. Den är lång och tillhåller oss nationer. Om Gud hör vad jag händer, då får vi öppna isen."
+ },
+ "fm1sim_harmx4_16.m4a": {
+  "wer": 35.3,
+  "hyp": "Äntligen togs möten i Fredriksholmen. Församlingens huvuden bryter sig. Det här är den plats som kan tala. Ovanför ligger både texten och ett mönster av tonen. Mönstret delas upp på en synt eller i en beläggande och på först-möten i den. Den är lång och innehåller åtta toner. Om du törs vad jag säger, två punktingar vill. Om inte, då får vi försöka igen."
+ },
+ "fm1sim_harmx4_leg6.m4a": {
+  "wer": 48.5,
+  "hyp": "Äntligen togs festen i tredje skolan. Församlingens huvuden lyste sen. Det här är den platsen som kan tala. På bandet ligger både festen och dess mönster av tomod. Mönstret delas upp på en stund eller igen men med samma och på förstörelsen igen. Varje bild är 30 miliser. Om du ser vad jag säljer, så får du veta det. Om inte, så får vi öppna bilen."
+ },
+ "fm1sim_piano16.m4a": {
+  "wer": 52.9,
+  "hyp": "Äntligen solsvettet i tredje solen. Församlingens huvud är blytät färg. Ditt träd är det trädet som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret delas upp på en tyngd eller i ett vävnade och återstöten igen. Varje bild är 30 millisekunder. Den är blå och innehåller borta tonen. Om du tror att jag säger två punktingar blir det inte två tåg i persikalbilen."
+ },
+ "fm1sim_piano16_fw16v.m4a": {
+  "wer": 35.3,
+  "hyp": "Äntligen stort läsen i predikstolen. Församlingens huvuden bryter sig. Det här är en kassett som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på en synt eller i en väl läsande och då hörs mösen igen. Om du törnar jag sägen, så sjung din andning. Om inte, så får ni försöka igen."
+ },
+ "fm1sim_piano16x2.m4a": {
+  "wer": 36.8,
+  "hyp": "Äntligen stort läsen i predikstolen. Församlingens huvuden bryter sig. Det här är en kassett som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på en synt eller i en väl läsande och då hörs mösen igen. Om du törnar jakten igen, så sjung din andning. Om inte, så får ni försöka igen."
+ },
+ "fm1sim_piano16x2_leg3.m4a": {
+  "wer": 26.5,
+  "hyp": "Äntligen stod prästen i ledigstolen. Församlingens huvuden bryter sig. Det här är den kassett som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på en synd eller i en välläsande och då förslöses den igen. Om du hör vad jag säger, så fungerar det. Om inte, så får vi försöka igen."
+ },
+ "fm1sim_piano24x3.m4a": {
+  "wer": 25.0,
+  "hyp": "Äntligen stod prästen i predikstolen. Församlingens huvuden lyfte sig. Det här är en kassett som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på en synt eller i en välläsande och då hörs mösten igen. Om du hör vad jag säger, så sjung din andet. Om inte, så får ni försöka igen."
+ },
+ "fm1sim_piano32x4.m4a": {
+  "wer": 16.2,
+  "hyp": "Äntligen stod prästen i kyrkogården. Församlingens huvuden lutade sig. Det här är en kassett som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på en synt eller i en världelös ande och då hörs prästen igen. Låten är lång och innehåller åtta toner. Om du hör vad jag säger, så fungerar det. Om inte, så får ni försöka igen."
+ },
+ "fm1sim_piano32x4_fw16v.m4a": {
+  "wer": 14.7,
+  "hyp": "Äntligen stod prästen i klenikstolen. Församlingens huvuden lyfte sig. Det här är en kassett som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på en synt eller i en väderesande och på först-rösten igen. Låten är lång och innehåller åtta toner. Om du hör vad jag säger, så fungerar det. Om inte, så får ni försöka igen."
+ },
+ "fm1sim_piano8.m4a": {
+  "wer": 36.8,
+  "hyp": "\"Mitt kärl är en kassett som kan tala.\" \"På bandet ligger både texten och ett mönster av tonen.\" \"Mönstret spelas upp på en synt eller i en välmäsande\" \"och då förslöser man igen.\" \"Om du hör vad jag säger så fungerar det.\" \"Om inte så får vi försöka igen.\""
+ },
+ "fm1sim_piano8_h15.m4a": {
+  "wer": 33.8,
+  "hyp": "Äntligen stod mästaren i ledningsstolen. Församlingens huvuden lyste sig. Mitt kärl är den klass som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på en synt eller i en tränäsan och på församlingen. Och innehållet och tonen. Om du följer vad jag säger, så fungerar det. Om inte, så får vi försöka igen."
+ },
+ "fm1sim_piano8_leg3.m4a": {
+  "wer": 66.2,
+  "hyp": "\"Mönstret spelas upp på en synd eller i den självläsande och på förlösen vyer.\" \"Om du trör vad jag säger, så fungerar det. Om inte, så får vi försöka igen.\""
+ },
+ "fm1sim_piano8_leg6.m4a": {
+  "wer": 67.6,
+  "hyp": "Mönstret spelas upp på en synt eller i en skärläsande och på förlösen vy. \"Om du hör vad jag säger, så sjung din anledning.\" \"Om inte, så får ni försöka igen.\""
+ },
+ "raw.m4a": {
+  "wer": 2.9,
+  "hyp": "Äntligen stod prästen i predikstolen. Församlingens huvuden lyfte sig. Det här är en kassett som kan tala. På bandet ligger både texten och ett mönster av toner. Mönstret spelas upp på en synt eller i en webbläsare och då hörs rösten igen. Varje bild är 30 millisekunder. Den är lång och innehåller åtta toner. Om du hör vad jag säger, så fungerar det. Om inte, så får vi försöka igen."
+ }
+}

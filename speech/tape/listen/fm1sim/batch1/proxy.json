@@ -1,0 +1,26 @@
+{
+ "note": "fm1lab.py renders through the FM-1 DX7 engine (fm1_open web/synth), proxy = log-mel corr vs raw eSpeak (weak; WER pending)",
+ "proxy": {
+  "piano8_leg6": 0.6396,
+  "harm8_leg6": 0.6662,
+  "harmx2_leg6": 0.6747,
+  "harmx4_leg6": 0.6541,
+  "piano8_h15": 0.6475,
+  "harm8_h15": 0.6697,
+  "piano16_fw16v": 0.656,
+  "harm16_fw16v": 0.6935,
+  "piano32x4_fw16v": 0.6869,
+  "piano8_leg3": 0.6407,
+  "piano16x2_leg3": 0.6726,
+  "piano8": 0.6351,
+  "piano16": 0.6389,
+  "harm8": 0.6544,
+  "harm16": 0.5912,
+  "piano16x2": 0.656,
+  "piano24x3": 0.6737,
+  "piano32x4": 0.6853,
+  "harmx2": 0.6805,
+  "harmx4_16": 0.6823,
+  "harmx4": 0.6501
+ }
+}

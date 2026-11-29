@@ -1,0 +1,30 @@
+{
+ "fm1sim_harm8.m4a": {
+  "wer": 19.1,
+  "hyp": "Äntligen stod prästen i predikstolen. Församlingens huvuden lyser sig. Det här är den kasset som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på en synt eller i en bönläsare och går först lösen igen. Varje bild är 30 millisektioner. Tiden är lång och timmen håller åtta toner. Om du hör vad jag säger så fungerar det. Om inte så får vi försöka igen."
+ },
+ "fm1sim_piano16x2.m4a": {
+  "wer": 36.8,
+  "hyp": "Äntligen stort läsen i predikstolen. Församlingens huvuden bryter sig. Det här är en kassett som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på en synt eller i en väl läsande och då hörs mösen igen. Om du törnar jakten igen, så sjung din andning. Om inte, så får ni försöka igen."
+ },
+ "fm1sim_piano24x3.m4a": {
+  "wer": 25.0,
+  "hyp": "Äntligen stod prästen i predikstolen. Församlingens huvuden lyfte sig. Det här är en kassett som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på en synt eller i en välläsande och då hörs mösten igen. Om du hör vad jag säger, så sjung din andet. Om inte, så får ni försöka igen."
+ },
+ "fm1sim_piano24x3_n05.m4a": {
+  "wer": 23.5,
+  "hyp": "Äntligen stod prästen i predikstolen. Församlingens huvuden lyfte sig. Det här är en kassett som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på en synt eller i en vägledande och då hörs möten igen. Om du hör vad jag säger, så sjung din andet. Om inte, så får vi försöka igen."
+ },
+ "fm1sim_piano32x4.m4a": {
+  "wer": 16.2,
+  "hyp": "Äntligen stod prästen i kyrkogården. Församlingens huvuden lutade sig. Det här är en kassett som kan tala. På bandet ligger både texten och ett mönster av tonen. Mönstret spelas upp på en synt eller i en världelös ande och då hörs prästen igen. Låten är lång och innehåller åtta toner. Om du hör vad jag säger, så fungerar det. Om inte, så får ni försöka igen."
+ },
+ "fm1sim_piano8.m4a": {
+  "wer": 36.8,
+  "hyp": "\"Mitt kärl är en kassett som kan tala.\" \"På bandet ligger både texten och ett mönster av tonen.\" \"Mönstret spelas upp på en synt eller i en välmäsande\" \"och då förslöser man igen.\" \"Om du hör vad jag säger så fungerar det.\" \"Om inte så får vi försöka igen.\""
+ },
+ "fm1sim_piano8_n05.m4a": {
+  "wer": 48.5,
+  "hyp": "\"Mitt kärl är en kassett som kan tala. Ovanför ligger både texten och ett mönster av tonen. Mönstret spelas upp på en fynd eller i en vävnad och går förslösen igen. \"Om du hör vad jag säger, så sjung din andet. Om du inte, så får vi försöka igen.\""
+ }
+}
