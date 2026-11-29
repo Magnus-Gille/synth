@@ -258,6 +258,7 @@ def main():
     ap.add_argument("--legato", type=float, default=0.0, help="legato hold window in dB (0 = retrigger as the player)")
     ap.add_argument("--no-expr", action="store_true")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--emit-midi", action="store_true", help="also write midi_<scheme>.json for fm1play.py (real FM-1)")
     ap.add_argument("--noise", type=float, default=0.0, help="add a PSG noise track at this gain (0 = off)")
     a = ap.parse_args()
     out = pathlib.Path(a.outdir); out.mkdir(parents=True, exist_ok=True)
@@ -272,6 +273,7 @@ def main():
     for name in a.schemes.split(","):
         spec = dict(SCHEMES[name])
         parts = []
+        midi, t0, chans = [], 0, set()
         for x in xs:
             fr = frames_for(x, a.hop, spec)
             nt = max([c for f, _ in fr for c, _, _ in f] + [0]) + 1
@@ -281,13 +283,20 @@ def main():
                 ev, ns = events(fr, a.hop, hold_db=a.hold_db, reverse_on=a.reverse_on)
             types = "D" * nt
             if a.noise > 0:
-                ev += noise_events(x, a.hop, nt, a.noise, len(fr)); types += "P"; nt += 1
+                # noise lives on MIDI channel 5 (track 5 set to PSG/NOISE on the panel)
+                ev += noise_events(x, a.hop, 4, a.noise, len(fr)); types = (types + "DDDD")[:4] + "P"; nt = 5
             y = render(ev, ns, nt, vced, a.voices, types)
+            midi += [[(t0 + t) / FS, b0, b1, b2] for t, c, b0, b1, b2 in sorted(ev, key=lambda e: e[0])]
+            chans |= {(c, types[c]) for _, c, _, _, _ in ev}
+            t0 += int(round(len(x) / SR * FS)) + int(0.15 * FS)
             y = y[:int(round((len(x)) / SR * FS))]
             y = np.pad(y, (0, int(round(len(x) / SR * FS)) - len(y)))
             parts += [y, np.zeros(int(0.15 * FS))]
         y = np.concatenate(parts)
         write(out / f"fm1sim_{name}{a.tag}.wav", y, FS)
+        if a.emit_midi:
+            (out / f"midi_{name}{a.tag}.json").write_text(json.dumps(
+                {"channels": sorted([c + 1, k] for c, k in chans), "events": midi, "seconds": t0 / FS}))
         res[name + a.tag] = round(proxy(raw, y, SR, FS), 4)
         print(name + a.tag, res[name + a.tag], flush=True)
     (out / f"fm1lab{a.tag}.json").write_text(json.dumps({"proxy_logmel_corr": res, **vars(a)}, indent=1))
