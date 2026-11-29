@@ -5,7 +5,7 @@
 
 For every DX7 channel used it sends the sine_vel voice (SysEx), CC7=100, CC11=127, CC91=0 (reverb send
 off), bend centre; PSG channels ('P') get CC11=0 and CC74=0 (NOISE period 1) — the track itself must be set
-to PSG/NOISE on the panel. Events are sent with perf_counter busy-wait scheduling (late sends counted).
+to the PSG source on the panel (program change 2 then selects NOISE mode). Events are sent with perf_counter busy-wait scheduling (late sends counted).
 Writes OUTDIR/fm1_<name>.wav (48 kHz mono) + OUTDIR/fm1play.json.
 """
 import argparse, json, pathlib, sys, threading, time
@@ -36,6 +36,7 @@ def setup(channels):
             out.send(mido.Message("sysex", data=list(bytes(voice.to_sysex(ch))[1:-1]))); time.sleep(0.15)
             out.send(mido.Message("control_change", channel=c, control=11, value=127))
         else:
+            out.send(mido.Message("program_change", channel=c, program=2))   # PSG MODE = NOISE
             out.send(mido.Message("control_change", channel=c, control=11, value=0))
             out.send(mido.Message("control_change", channel=c, control=74, value=0))
         out.send(mido.Message("control_change", channel=c, control=7, value=100))
