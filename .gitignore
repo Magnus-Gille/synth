@@ -6,3 +6,4 @@ patches/*
 !patches/.gitkeep
 vendor/
 firmware/out/
+speech/tape/_work/
