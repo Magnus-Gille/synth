@@ -10,5 +10,5 @@ R="${FM1_OPEN_DIR:-$W/fm1_open}"
 echo "fm1_open @ $(git -C "$R" rev-parse HEAD)"
 gcc -O2 -std=c11 -fwrapv -DFM1_HOST_TEST -DFM1_OPEN_WEB \
   -I"$R/web/engine" -I"$R/web/synth" -I"$R/third_party/synth" -I"$R/sdk/include" -I"$R/app/synth" -I"$R/app" \
-  "$HERE/fm1sim.c" "$R"/web/synth/dx7*.c "$R/web/synth/fixed.c" "$R/web/synth/adsr.c" -lm -o "$W/fm1sim"
+  "$HERE/fm1sim.c" "$R"/web/synth/dx7*.c "$R/web/synth/fixed.c" "$R/web/synth/adsr.c" "$R/web/synth/psg.c" "$R/third_party/synth/emu2149.c" -lm -o "$W/fm1sim"
 echo "built $W/fm1sim"

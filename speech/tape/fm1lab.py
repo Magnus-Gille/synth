@@ -155,12 +155,26 @@ def events_legato(frames, hop, hold_db=12.0, expr=True):
     return ev, end + FS // 5
 
 
-def render(ev, n_samples, n_tracks, vced: bytes, voices=8):
+def noise_events(x, hop, ch, gain, n_frames):
+    """PSG track in NOISE mode (one held note; loudness = CC11 per frame from the 4.2-9 kHz envelope)."""
+    env, _ = noise_env(x)
+    env = env[:n_frames]
+    ev = [(0, ch, 0xB0 | ch, 11, 0), (0, ch, 0x90 | ch, 60, 127)]
+    last = 0
+    for k, e in enumerate(env):
+        v = int(np.clip(round(127 * min(1.0, gain * e)), 0, 127))
+        if v != last:
+            ev.append((int(round(k * hop * FS)), ch, 0xB0 | ch, 11, v)); last = v
+    ev.append((int(round(len(env) * hop * FS)), ch, 0x80 | ch, 60, 0))
+    return ev
+
+
+def render(ev, n_samples, n_tracks, vced: bytes, voices=8, types="DDDDDDDD"):
     with tempfile.TemporaryDirectory() as d:
         p = pathlib.Path(d)
         (p / "v.bin").write_bytes(vced)
         inp = "".join(f"{t} {c} {b0} {b1} {b2}\n" for t, c, b0, b1, b2 in sorted(ev, key=lambda e: e[0]))
-        subprocess.run([str(SIM), str(n_tracks), str(p / "v.bin"), str(p / "o.f32"), str(n_samples), str(voices)],
+        subprocess.run([str(SIM), str(n_tracks), str(p / "v.bin"), str(p / "o.f32"), str(n_samples), str(voices), types, "1"],
                        input=inp.encode(), check=True)
         return np.fromfile(p / "o.f32", dtype="<f4").astype(float)
 
@@ -244,6 +258,7 @@ def main():
     ap.add_argument("--legato", type=float, default=0.0, help="legato hold window in dB (0 = retrigger as the player)")
     ap.add_argument("--no-expr", action="store_true")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--noise", type=float, default=0.0, help="add a PSG noise track at this gain (0 = off)")
     a = ap.parse_args()
     out = pathlib.Path(a.outdir); out.mkdir(parents=True, exist_ok=True)
     vced = sine_vced()
@@ -264,7 +279,10 @@ def main():
                 ev, ns = events_legato(fr, a.hop, hold_db=a.legato, expr=not a.no_expr)
             else:
                 ev, ns = events(fr, a.hop, hold_db=a.hold_db, reverse_on=a.reverse_on)
-            y = render(ev, ns, nt, vced, a.voices)
+            types = "D" * nt
+            if a.noise > 0:
+                ev += noise_events(x, a.hop, nt, a.noise, len(fr)); types += "P"; nt += 1
+            y = render(ev, ns, nt, vced, a.voices, types)
             y = y[:int(round((len(x)) / SR * FS))]
             y = np.pad(y, (0, int(round(len(x) / SR * FS)) - len(y)))
             parts += [y, np.zeros(int(0.15 * FS))]
