@@ -63,7 +63,7 @@ def take(name, events, seconds, channels):
     sd.wait()
     y = rec[:, 0]
     sf.write(out_dir / f"fm1_{name}.wav", y, sr)
-    return {"late_sends": late, "events": len(events), "peak_dbfs": round(20 * np.log10(np.abs(y).max() + 1e-12), 1)}
+    return {"late_sends": late, "events": len(events), "peak_dbfs": round(float(20 * np.log10(np.abs(y).max() + 1e-12)), 1)}
 
 
 res = {}
