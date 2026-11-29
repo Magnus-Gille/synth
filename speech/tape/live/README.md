@@ -43,6 +43,15 @@ Word gap (`-g 3`) is the knob that matters most, and klatt variants are worse. T
 configs) is in `../listen/espeak/espeak_sweep.csv`, and listening samples are next to it. These are
 single Whisper passes, so differences under ~10 points are noise.
 
+## Modes (CASS-35)
+
+- **övertoner** (default): on voiced frames, F0 is tracked (autocorrelation) and notes are placed on its
+  harmonics, with ONE pitch bend per frame (FM-1 bend range ±2 st; the bend is the fractional part of F0
+  in semitones). Unvoiced frames fall back to the piano bins. The JS port matches `../voicelab.py` on
+  83/83 voiced frames. KB-Whisper WER in the voice lab: piano 19.1 % → harmonics **7.4 %** (+ a quiet noise
+  voice 5.9 %, not in the player yet).
+- **talande piano**: the original `fm1 speak` scheme.
+
 ## FM-1
 
 "Läs upp på FM-1" sends `src/fm1/voices/sine_vel.json` as a DX7 SysEx to channel 1, sets CC11=127,

@@ -67,7 +67,7 @@ sys.path.insert(0, str(root/'src')); from fm1.loader import load_voice
 t=(here/'player_live_template.html').read_text()
 syx=base64.b64encode(bytes(load_voice(str(root/'src/fm1/voices/sine_vel.json')).to_sysex(1))).decode()
 import html
-for k,v in {'__VOICE__':'sv+m1','__RATE__':'120','__PITCH__':'35','__GAP__':'3','__SYX_B64__':syx}.items(): t=t.replace(k,v)
+for k,v in {'__VOICE__':'sv+m1','__RATE__':'120','__PITCH__':'35','__GAP__':'3','__NOTES__':'16','__SYX_B64__':syx}.items(): t=t.replace(k,v)
 t=t.replace('__ESPEAK_JS__', pathlib.Path('espeak_sv.js').read_text())
 xz = lambda s: len(lzma.compress(s.encode(), preset=9|lzma.PRESET_EXTREME))
 engine = xz(t.replace('__TEXT__', ''))
