@@ -78,6 +78,7 @@ def harm(x, hop, notes, channels=1, per_ch=8, max_hz=4186, floor_db=-40):
             if LO <= note <= HI:
                 hs.append((c, note, a))
         hs.sort(key=lambda t: -t[2])
+        seen = set(); hs = [h for h in hs if not ((h[0], h[1]) in seen or seen.add((h[0], h[1])))]  # one note per key
         per_ch = notes if channels == 1 else per_ch
         used = {c: 0 for c in range(channels)}
         keep = []

@@ -115,6 +115,7 @@ def scheme_harm(x):
             a = S[i, max(0, b - 2):b + 3].max() / top
             harms.append((fq, a))
         harms.sort(key=lambda t: -t[1])
+        seen = set(); harms = [h for h in harms if not (h[0] in seen or seen.add(h[0]))]  # one note per key
         keep = [(fq, a) for fq, a in harms[:NOTES] if 20 * np.log10(a + 1e-12) > -40]
         out.append(keep)
     return out
