@@ -54,9 +54,27 @@ single Whisper passes, so differences under ~10 points are noise.
 
 ## FM-1
 
-"Läs upp på FM-1" sends `src/fm1/voices/sine_vel.json` as a DX7 SysEx to channel 1, sets CC11=127,
-and retriggers every note every frame, the same scheme as `fm1 speak`. With 16 notes at 20 ms that is
-~1250 MIDI events per second. Run it in Chrome/Edge (Web MIDI with SysEx permission).
+"Läs upp på FM-1" sends `src/fm1/voices/sine_vel.json` as a DX7 SysEx to channel 1, sets CC11=127 and
+CC91=0 (reverb send off), and retriggers every note every frame, the same scheme as `fm1 speak`. Run it
+in Chrome/Edge (Web MIDI with SysEx permission).
+
+The FM-1 has **8 voices per track** and steals the oldest note, so the player caps MIDI at 8 notes per
+frame whatever the notes setting (the sine bank still uses all of them). Timing is not the problem: the
+first live test sent up to 1244 events/s with 0 late sends (CASS-32).
+
+KB-Whisper WER on `../text.txt`, real FM-1, USB audio recorded with sounddevice:
+
+| mode, notes | FM-1 | note |
+|---|---|---|
+| **övertoner, 8** | **27.9 %** | chosen FM-1 config; frames with duplicate keys removed (`../listen/fm1sim/batch2/fm1/`) |
+| talande piano, 8 | 36.8–39.7 % | two takes |
+| övertoner, 8 (before the dedupe fix) | 57.4 % | a duplicate note-on hung a voice in ~13 % of voiced frames |
+| 12–16 notes, either mode | 76–91 % | voice stealing (`../listen/fm1/`) |
+
+The 27.9 % take was played by `../fm1play.py` from the same frames the fixed player now sends; the fixed
+live player itself has not yet been re-recorded on the device. The sine bank in the browser stays at
+16 notes (7.4 %). Spreading notes over several DX7 tracks helps in the simulator (piano 32 notes on
+4 tracks: 16.2 %) but the device only takes the sine SysEx on track 1 so far (CASS-35).
 
 ## Licence
 
